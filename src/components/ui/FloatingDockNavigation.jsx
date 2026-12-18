@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { cn } from '../../lib/utils';
 
 export function FloatingDockNavigation({ items, visible = true, ariaLabel = 'Dashboard' }) {
@@ -31,7 +31,7 @@ export function FloatingDockNavigation({ items, visible = true, ariaLabel = 'Das
           const Icon = item.icon;
 
           return (
-            <NavLink
+            <Link
               key={item.name}
               to={item.to}
               aria-label={item.name}
@@ -71,7 +71,7 @@ export function FloatingDockNavigation({ items, visible = true, ariaLabel = 'Das
                   aria-hidden="true"
                 />
               )}
-            </NavLink>
+            </Link>
           );
         })}
       </div>

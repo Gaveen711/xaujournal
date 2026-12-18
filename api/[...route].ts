@@ -1,4 +1,5 @@
 import { Hono } from 'hono'
+import { boundedBody } from './_bodyLimit.js'
 import { handle } from 'hono/vercel'
 import crypto from 'crypto'
 // @ts-ignore
@@ -94,6 +95,7 @@ app.use('*', requestIdMiddleware)
 app.use('*', secureHeadersMiddleware)
 app.use('*', corsMiddleware)
 app.use('*', rateLimitMiddleware)
+app.use('*', boundedBody)
 
 // Public availability signal. The settings document remains server-only; this
 // route reveals only the boolean required to render the maintenance notice.

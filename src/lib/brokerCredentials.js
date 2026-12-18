@@ -21,6 +21,21 @@
 
 export const accountsKey = (uid) => `xau-broker-accounts-${uid}`;
 export const secretKey = (uid) => `xau-broker-secret-${uid}`;
+let credentialEpoch = 0;
+export const getCredentialEpoch = () => credentialEpoch;
+
+/** Also invalidates in-flight operations so they cannot repopulate cleared secrets. */
+export function clearSessionPasswordsExcept(uid) {
+  credentialEpoch += 1;
+  if (typeof window === 'undefined') return;
+  try {
+    Object.keys(sessionStorage)
+      .filter((key) => key.startsWith('xau-broker-secret-') && key !== (uid ? secretKey(uid) : null))
+      .forEach((key) => sessionStorage.removeItem(key));
+  } catch {
+    console.warn('Could not clear broker session storage.');
+  }
+}
 
 /**
  * Reads stored account metadata, stripping any `password` left behind by a
@@ -45,8 +60,9 @@ export function readLocalAccounts(uid) {
     });
     if (hadSecret) localStorage.setItem(accountsKey(uid), JSON.stringify(cleaned));
     return cleaned;
-  } catch (parseError) {
-    console.error('Failed to parse local broker accounts:', parseError);
+  } catch {
+    // JSON parse errors can embed the original (possibly secret-bearing) value.
+    console.error('Failed to parse local broker accounts.');
     return [];
   }
 }
@@ -54,10 +70,14 @@ export function readLocalAccounts(uid) {
 export function writeLocalAccounts(uid, accounts) {
   if (typeof window === 'undefined' || !uid) return;
   try {
-    if (accounts.length) localStorage.setItem(accountsKey(uid), JSON.stringify(accounts));
+    const metadata = accounts.map((account) => {
+      const { password: _drop, ...rest } = account;
+      return rest;
+    });
+    if (metadata.length) localStorage.setItem(accountsKey(uid), JSON.stringify(metadata));
     else localStorage.removeItem(accountsKey(uid));
-  } catch (storageError) {
-    console.warn('Could not persist broker accounts:', storageError);
+  } catch {
+    console.warn('Could not persist broker accounts.');
   }
 }
 
@@ -77,8 +97,8 @@ export function writeSessionPassword(uid, accountId, password) {
   if (typeof window === 'undefined' || !uid) return;
   try {
     sessionStorage.setItem(secretKey(uid), JSON.stringify({ [accountId]: password }));
-  } catch (storageError) {
-    console.warn('Could not hold broker credentials for this session:', storageError);
+  } catch {
+    console.warn('Could not hold broker credentials for this session.');
   }
 }
 
@@ -90,6 +110,7 @@ export function writeSessionPassword(uid, accountId, password) {
  * and that holds even if we no longer know which uid wrote them.
  */
 export function clearBrokerCredentials(uid) {
+  clearSessionPasswordsExcept();
   if (typeof window === 'undefined') return;
   try {
     if (uid) {

@@ -1,0 +1,23 @@
+.proposal { padding-block: clamp(65px, 8vw, 110px); }
+.proposal-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 26px; }
+.proposal-heading > div:first-child { max-width: 650px; }
+.proposal .proposal-label { color: var(--xj-signal); font-size: .85rem; margin: 0 0 14px; }
+.proposal :is(h1, h2) { font: 580 clamp(2.1rem, 4vw, 4rem)/1.05 var(--xj-sans) !important; letter-spacing: -.055em; margin: 0 0 12px; }
+.proposal h3 { font: 600 1.4rem var(--xj-sans) !important; margin: 0 0 8px; }
+.proposal p { color: var(--xj-mute); margin: 0; line-height: 1.55; }
+.proposal-switch { display: flex; padding: 4px; border: 1px solid var(--xj-line-2); border-radius: 12px; background: var(--xj-panel); }
+.proposal-switch button { display: grid; place-items: center; min-height: 44px; padding: 0 18px; border-radius: 8px; color: var(--xj-mute); cursor: pointer; }
+.proposal-switch button[aria-pressed='true'] { background: var(--xj-signal); color: var(--xj-void); }
+.proposal-switch button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.proposal-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.proposal-card { display: flex; flex-direction: column; min-width: 0; padding: clamp(22px, 3vw, 36px); border: 1px solid var(--xj-line); border-radius: 20px; background: var(--xj-panel); }
+.proposal-card:nth-child(2) { background: var(--xj-raise); border-color: var(--xj-signal-line); }
+.proposal .proposal-price { margin-top: 24px; color: var(--xj-ink); white-space: nowrap; }
+.proposal-price strong { font-size: clamp(2.8rem, 5vw, 4.5rem); line-height: 1; font-weight: 550; letter-spacing: -.07em; }
+.proposal-price span, .proposal-card small { color: var(--xj-mute); font-size: .85rem; }
+.proposal-card small { margin-top: 8px; }
+.proposal-card ul { list-style: none; display: grid; gap: 13px; padding: 25px 0; margin: 20px 0 0; border-top: 1px solid var(--xj-line); }
+.proposal-card li { display: flex; align-items: start; gap: 10px; font-size: .9rem; }
+.proposal-card li svg { width: 17px; height: 17px; color: var(--xj-signal); flex-shrink: 0; }
+.proposal-status { margin-top: auto; padding: 11px 14px; border: 1px solid var(--xj-line-2); border-radius: 9px; color: var(--xj-mute); text-align: center; }
+@media (max-width: 760px) { .proposal-grid { grid-template-columns: 1fr; } }

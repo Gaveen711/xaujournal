@@ -1,7 +1,7 @@
 import { kv } from '@vercel/kv'
 // @ts-ignore
 import { admin, db, now } from './_firebase.js'
-import { isSyncAllowed } from './_auth.js'
+import { isSyncAllowed, isEmailVerificationEnforced } from './_auth.js'
 import { hashToken } from './_security.js'
 import { analyticsUpdate, subtractTradeAnalytics, subtractSessionAnalytics, sessionAnalyticsUpdate } from '../src/lib/tradeAnalytics.js'
 import { computePips, outcomeForPnl } from '../src/lib/goldContract.js'
@@ -10,7 +10,8 @@ import { SESSION_ENGINE_VERSION, resolveSessionAt } from '../src/lib/sessionEngi
 
 /**
  * Resolves an API key to a user UID.
- * Utilizes Vercel KV to cache API key resolutions and user subscription check flags.
+ * Reads authoritative state on every request. Cached positive decisions must
+ * not survive key revocation, account suspension/deletion, or plan expiry.
  */
 export async function resolveKey(apiKey: string): Promise<string | null> {
   if (!apiKey || typeof apiKey !== 'string' || !apiKey.startsWith('xau_')) return null
@@ -18,29 +19,23 @@ export async function resolveKey(apiKey: string): Promise<string | null> {
   // Look up and cache by hash, so the plaintext secret is never written to
   // Firestore document ids or to the KV cache.
   const keyId = hashToken(apiKey)
-  const apiCacheKey = `auth:apikey:${keyId}`
-  let uid = await kv.get<string>(apiCacheKey)
-
-  if (!uid) {
+  try {
     const doc = await db.collection('apiKeys').doc(keyId).get()
     if (!doc.exists) return null
-    uid = doc.data().uid
-    if (!uid) return null
-    // Cache the API key-to-UID mapping for 24 hours
-    await kv.set(apiCacheKey, uid, { ex: 86400 })
+    const uid = doc.data()?.uid
+    if (typeof uid !== 'string' || !uid) return null
+    const [account, userDoc] = await Promise.all([
+      admin.auth().getUser(uid),
+      db.collection('users').doc(uid).get(),
+    ])
+    const userData = userDoc.data()
+    if (account.disabled || !userDoc.exists || !isSyncAllowed(userData)) return null
+    if (isEmailVerificationEnforced() && userData?.requiresEmailVerification === true && !account.emailVerified) return null
+    return uid
+  } catch {
+    // Missing accounts and unavailable authorization dependencies fail closed.
+    return null
   }
-
-  const allowedCacheKey = `auth:sync-allowed:${uid}`
-  let isAllowed = await kv.get<boolean>(allowedCacheKey)
-
-  if (isAllowed === null || isAllowed === undefined) {
-    const userDoc = await db.collection('users').doc(uid).get()
-    isAllowed = isSyncAllowed(userDoc.data())
-    // Cache user's sync permission for 10 minutes
-    await kv.set(allowedCacheKey, isAllowed, { ex: 600 })
-  }
-
-  return isAllowed ? uid : null
 }
 
 /**

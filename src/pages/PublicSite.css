@@ -1,35 +1,21 @@
-/* ————————————————————————————————————————————————————————————————
-   xaujournal — public site design system: "Vitrine"
-
-   A dark showroom where the working product sits under museum glass.
-   Rules that hold everywhere:
-     · Newsreader (serif) for display headlines, Geist for everything
-       else a human reads, IBM Plex Mono for anything a machine produced.
-     · Amber is a SIGNAL, never decoration — live state, active state,
-       the one number being pointed at. If it is not reporting
-       something, it is not amber.
-     · Primary actions are bone, not amber, so amber keeps its meaning.
-     · Green and red are reserved for realised P&L. Nothing else.
-     · Sentence case. The site does not shout.
-     · Dark only. The showroom has no daylight setting.
-   ———————————————————————————————————————————————————————————————— */
+/* Shared color, type and surfaces for the public website. */
 
 .xj {
   /* ground */
-  --xj-ground: #08090b;
-  --xj-ground-2: #0d0f12;
+  --xj-ground: #090b09;
+  --xj-ground-2: #121612;
 
   /* ink */
-  --xj-ink: #eceae4;
-  --xj-ink-2: #8d939a;
+  --xj-ink: #f3f5ee;
+  --xj-ink-2: #a3aa9d;
 
   /* hairlines */
-  --xj-edge: #23262b;
+  --xj-edge: #293025;
 
   /* signal */
-  --xj-signal: #e2a63d;
-  --xj-signal-soft: rgba(226, 166, 61, 0.13);
-  --xj-signal-line: rgba(226, 166, 61, 0.34);
+  --xj-signal: #d7f542;
+  --xj-signal-soft: rgba(215, 245, 66, 0.13);
+  --xj-signal-line: rgba(215, 245, 66, 0.34);
 
   /* P&L only */
   --xj-up: #4cc38a;
@@ -37,24 +23,24 @@
 
   /* museum glass — one recipe, consumed by .xj-panel/.xj-glass and the
      scrolled nav so every pane of the vitrine matches */
-  --xj-glass-fill: rgba(255, 255, 255, 0.045);
+  --xj-glass-fill: var(--xj-panel);
   --xj-glass-line: rgba(255, 255, 255, 0.11);
-  --xj-glass-highlight: rgba(255, 255, 255, 0.07);
-  --xj-glass-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+  --xj-glass-highlight: transparent;
+  --xj-glass-shadow: 0 0 0 transparent;
   --xj-glass-radius: 14px;
-  --xj-glass-solid: rgba(20, 22, 26, 0.92); /* no-backdrop-filter fallback */
+  --xj-glass-solid: var(--xj-panel); /* no-backdrop-filter fallback */
 
   /* Legacy aliases — every class below and the other public pages
      (pricing, contact, legal, 404) still read these names; they resolve
      to the Vitrine palette above so nothing else needs an edit. */
   --xj-void: var(--xj-ground);
   --xj-panel: var(--xj-ground-2);
-  --xj-raise: #14161a;
+  --xj-raise: #1a2018;
   --xj-line: var(--xj-edge);
-  --xj-line-2: #2e3238;
+  --xj-line-2: #353d30;
   --xj-bone: var(--xj-ink);
   --xj-mute: var(--xj-ink-2);
-  --xj-faint: #5e646b;
+  --xj-faint: #91998b;
 
   /* Translucent scrims behind fixed chrome. */
   --xj-scrim: rgba(8, 9, 11, 0.82);
@@ -62,12 +48,12 @@
   --xj-wash: rgba(236, 234, 228, 0.045);
   --xj-wash-line: rgba(236, 234, 228, 0.06);
 
-  --xj-serif: 'Handjet', 'Raleway', system-ui, sans-serif;
-  --xj-sans: 'Raleway', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --xj-serif: 'Geist Variable', 'Geist', system-ui, sans-serif;
+  --xj-sans: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --xj-mono: 'IBM Plex Mono', ui-monospace, Consolas, 'SF Mono', monospace;
 
   --xj-gutter: 20px;
-  --xj-radius: 4px;
+  --xj-radius: 10px;
 
   /* app components rendered as siblings read this focus token */
   --ring: 38 72% 56%;
@@ -233,7 +219,7 @@
 /* ————————————————————————— actions ————————————————————————— */
 
 .xj-cta {
-  --xj-cta-fill: var(--xj-bone);
+  --xj-cta-fill: var(--xj-signal);
   --xj-cta-fill-ink: var(--xj-void);
   --xj-cta-dot: var(--xj-signal);
   position: relative;
@@ -851,9 +837,9 @@ textarea.xj-input { resize: vertical; min-height: 130px; }
   top: max(12px, env(safe-area-inset-top));
   left: 50%;
   z-index: 60;
-  width: min(100% - (var(--xj-gutter) * 2), 1200px);
+  width: min(100% - (var(--xj-gutter) * 2), 1320px);
   border: 1px solid var(--xj-glass-line);
-  border-radius: 999px;
+  border-radius: 16px;
   background: var(--xj-glass-fill);
   -webkit-backdrop-filter: blur(18px) saturate(1.15);
   backdrop-filter: blur(18px) saturate(1.15);
@@ -871,7 +857,7 @@ textarea.xj-input { resize: vertical; min-height: 130px; }
   box-shadow: inset 0 1px 0 var(--xj-glass-highlight), var(--xj-glass-shadow);
 }
 
-.xj-nav.is-hidden { transform: translate(-50%, calc(-100% - 18px)); }
+.xj-nav.is-hidden:not(:focus-within) { transform: translate(-50%, calc(-100% - 18px)); }
 
 .xj-nav-inner {
   display: flex;
@@ -1646,7 +1632,71 @@ textarea.xj-input { resize: vertical; min-height: 130px; }
    On the showroom it becomes a bone hairline: one colour, no glow. */
 body:has(.xj) .ux-scroll-progress {
   height: 1px;
-  background: var(--xj-ink, #eceae4);
+  background: var(--xj-ink, #f3f5ee);
   opacity: 0.45;
   box-shadow: none;
 }
+
+/* Shared public footer */
+.public-footer { padding-block: 24px 30px; }
+.public-footer-inner { width: min(100% - 2 * var(--xj-gutter), 1320px); margin-inline: auto; border-top: 1px solid var(--xj-line); }
+.public-footer-nav { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 24px; padding-block: 32px; }
+.public-footer-nav h2 { font: 600 .92rem var(--xj-sans) !important; margin: 0 0 12px; }
+.public-footer-nav p { margin: 9px 0; }
+.public-footer-nav ul { list-style: none; padding: 0; margin: 0; }
+.public-footer-nav li + li { margin-top: 6px; }
+.public-footer-social { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.public-footer .public-footer-social li { margin: 0; }
+.public-footer :is(li, p) { color: var(--xj-mute); font-size: .87rem; }
+.public-footer a:hover { color: var(--xj-signal); }
+.public-footer-meta { display: flex; gap: 14px 24px; justify-content: space-between; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--xj-line); color: var(--xj-mute); font-size: .8rem; }
+.public-footer .public-footer-meta p { margin: 0; max-width: 72ch; font-size: inherit; }
+@media (max-width: 680px) {
+  .public-footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.xj-nav { width: min(100% - 2 * var(--xj-gutter), 1320px); border-radius: 16px; }
+.xj-nav-inner { padding-inline: 16px; gap: 12px; }
+.xj-menu { overflow-y: auto; }
+.xj-menu-dismiss { display: block; margin: 0 0 12px auto; padding: 8px 12px; color: var(--xj-signal); cursor: pointer; }
+
+.xj .xj-cta:not(.xj-cta--ghost) {
+  border-color: var(--xj-signal);
+  background: var(--xj-signal);
+  color: var(--xj-void);
+}
+
+.xj .xj-cta, .xj .xj-cta:focus-visible { border-radius: var(--xj-radius); }
+.xj .xj-cta__fill { opacity: 0; }
+.xj .xj-cta__hover { color: inherit; }
+.xj .xj-cta:not(.xj-cta--ghost):is(:hover, :focus-visible):not(:disabled) {
+  border-color: #e4ff79;
+  background: #e4ff79;
+}
+
+@media (max-width: 420px) {
+  .xj-nav-inner { padding-inline: 11px; }
+  .xj-nav-cta { gap: 6px; }
+  .xj-nav-cta .xj-cta { min-width: 0; padding-inline: 11px; }
+}
+
+/* Public page surfaces */
+.xpr-proposal { padding-top: 64px; }
+.xpr-proposal .proposal { padding-bottom: 20px; }
+.xpr-proposal + .xpr-cover { padding-top: 56px; }
+.xj-cover:not(.xpr-cover) .xj-shell { border-radius: 22px; }
+.xj :is(.xbh-feature, .xbh-card, .xct-sheet, .xct-broker, .xj-record, .xj-legal-section) { border-radius: 20px; }
+.xj .xbh-feature { background: var(--xj-panel); border: 1px solid var(--xj-line); }
+.xj .xbh-feature-title a { color: var(--xj-ink); }
+.xj :is(.xbh-feature-summary, .xbh-card-summary) { color: var(--xj-mute); }
+.xj .xbh-notes-pane { background: var(--xj-raise); border-color: var(--xj-line); }
+.xj .xbh-chip[aria-pressed='true'] { background: var(--xj-signal); border-color: var(--xj-signal); color: var(--xj-void); }
+.xj .xbh-chip[aria-pressed='true'] .xj-num { color: var(--xj-void); }
+.xj .xct-sheet { background: var(--xj-panel); border: 1px solid var(--xj-line); }
+.xj .xj-h1 em, .xj .xj-h2 em { color: var(--xj-signal); font-style: normal; }
+.public-not-found { min-height: 70vh; padding: 110px var(--xj-gutter) 50px; }
+.public-not-found-card { width: min(100%, 1320px); margin: auto; padding: clamp(30px, 8vw, 100px); border: 1px solid var(--xj-line); border-radius: 22px; background: var(--xj-panel); }
+.public-not-found .public-not-found-code { color: var(--xj-signal); font-family: var(--xj-mono); }
+.public-not-found h1 { font: 580 clamp(2.5rem, 6vw, 5rem)/1.05 var(--xj-sans) !important; letter-spacing: -.06em; max-width: 12ch; margin: 20px 0; }
+.public-not-found p { color: var(--xj-mute); }
+.public-not-found a { display: inline-flex; margin-top: 24px; padding: 14px 20px; border-radius: 10px; background: var(--xj-signal); color: var(--xj-void); }

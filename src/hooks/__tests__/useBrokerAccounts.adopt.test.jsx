@@ -52,6 +52,7 @@ const serverDoc = (overrides = {}) => ({
 let emitAccounts;
 let adoptSpy;
 let disconnectSpy;
+let emitAuth;
 
 const readLocal = () => {
   const raw = localStorage.getItem(LOCAL_KEY);
@@ -63,6 +64,7 @@ function mountHook(initialAccounts) {
     auth: {
       currentUser: USER,
       onAuthStateChanged: (callback) => {
+        emitAuth = callback;
         callback(USER);
         return () => {};
       },
@@ -236,6 +238,45 @@ describe('useBrokerAccounts.removeAccount — offline tolerance preserved', () =
     expect(view.result.current.accounts).toHaveLength(0);
     expect(readLocal()).toBeNull();
     expect(view.result.current.error).toBeNull();
+  });
+});
+
+describe('broker credential lifecycle', () => {
+  it('does not restore credentials when connect finishes after sign-out', async () => {
+    const view = mountHook([]);
+    let finish;
+    harness.services.brokerRepository.connectBroker.mockImplementation(() => new Promise(resolve => { finish = resolve; }));
+    let operation;
+    await act(async () => { operation = view.result.current.addAccount('123', 'secret', 'server', 'mt5', 'name'); });
+    await act(async () => { harness.services.auth.currentUser = null; emitAuth(null); });
+    await act(async () => { finish({ accountId: 'broker_1' }); await operation; });
+    expect(sessionStorage.getItem('xau-broker-secret-u1')).toBeNull();
+    expect(readLocal()).toBeNull();
+    expect(view.result.current.accounts).toEqual([]);
+  });
+  it('clears old-user credentials on account switch and ignores a late sync', async () => {
+    const view = mountHook([serverDoc({ login: '12345678' })]);
+    sessionStorage.setItem('xau-broker-secret-u1', JSON.stringify({ broker_1: 'old-secret' }));
+    let finish;
+    harness.services.brokerRepository.syncBrokerTrades.mockImplementation(() => new Promise(resolve => { finish = resolve; }));
+    let operation;
+    await act(async () => { operation = view.result.current.syncAccount('broker_1', 'new-secret'); });
+    await act(async () => { harness.services.auth.currentUser = { uid: 'u2' }; emitAuth({ uid: 'u2' }); });
+    await act(async () => { finish({ success: true }); await operation; });
+    expect(sessionStorage.getItem('xau-broker-secret-u1')).toBeNull();
+  });
+  it('drops session secrets when provider cleanup fails', async () => {
+    const view = mountHook([serverDoc({ login: '12345678' })]);
+    sessionStorage.setItem('xau-broker-secret-u1', JSON.stringify({ broker_1: 'secret' }));
+    harness.services.brokerRepository.syncBrokerTrades.mockRejectedValue(Object.assign(new Error('cleanup failed'), { code: 'broker-cleanup' }));
+    await act(async () => { await expect(view.result.current.syncAccount('broker_1')).rejects.toMatchObject({ code: 'broker-cleanup' }); });
+    expect(sessionStorage.getItem('xau-broker-secret-u1')).toBeNull();
+  });
+  it('keeps the password for an ordinary successful sync', async () => {
+    const view = mountHook([serverDoc({ login: '12345678' })]);
+    harness.services.brokerRepository.syncBrokerTrades.mockResolvedValue({ success: true });
+    await act(async () => { await view.result.current.syncAccount('broker_1', 'valid-secret'); });
+    expect(sessionStorage.getItem('xau-broker-secret-u1')).toContain('valid-secret');
   });
 });
 

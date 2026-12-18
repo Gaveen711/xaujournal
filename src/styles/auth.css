@@ -337,126 +337,85 @@ aside.apple-glass-panel:active {
   border-color: rgba(255, 255, 255, 0.06) !important;
 }
 
+/* Analytics Bento: scoped to the signed-in workspace and its portalled UI. */
 .dashboard-shell,
 body:has(.dashboard-shell) {
-  isolation: isolate;
   color-scheme: light;
-  --background: 210 28% 97%;
-  --foreground: 222 38% 8%;
+  --background: 240 5% 96%;
+  --foreground: 240 7% 10%;
   --card: 0 0% 100%;
-  --card-foreground: 222 38% 8%;
+  --card-foreground: 240 7% 10%;
   --popover: 0 0% 100%;
-  --popover-foreground: 222 38% 8%;
-  --primary: 94 76% 27%;
-  --primary-to: 181 88% 28%;
+  --popover-foreground: 240 7% 10%;
+  --primary: 151 75% 30%;
+  --primary-to: 151 75% 30%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 210 24% 92%;
-  --secondary-foreground: 222 38% 10%;
-  --muted: 210 22% 93%;
-  --muted-foreground: 218 14% 40%;
-  --accent: 181 88% 28%;
+  --secondary: 240 5% 93%;
+  --secondary-foreground: 240 7% 10%;
+  --muted: 240 5% 95%;
+  --muted-foreground: 240 4% 43%;
+  --accent: 255 75% 55%;
   --accent-foreground: 0 0% 100%;
-  --border: 215 20% 84%;
-  --input: 215 20% 82%;
-  --ring: 94 76% 27%;
-  --sidebar: 210 26% 96%;
-  --sidebar-foreground: 218 14% 38%;
-  --sidebar-primary: 94 76% 27%;
+  --border: 240 5% 88%;
+  --input: 240 5% 83%;
+  --ring: 151 75% 30%;
+  --sidebar: 0 0% 99%;
+  --sidebar-foreground: 240 4% 40%;
+  --sidebar-primary: 151 75% 30%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 210 24% 90%;
-  --sidebar-accent-foreground: 222 38% 8%;
-  --sidebar-border: 215 20% 83%;
-  --sidebar-ring: 94 76% 27%;
-  --chart-1: 94 76% 27%;
-  --chart-2: 181 88% 28%;
-  --chart-3: 220 16% 38%;
-  --chart-4: 220 14% 54%;
-  --chart-5: 220 14% 70%;
-  --win: 143 72% 26%;
+  --sidebar-accent: 240 5% 94%;
+  --sidebar-accent-foreground: 240 7% 10%;
+  --sidebar-border: 240 5% 89%;
+  --sidebar-ring: 151 75% 30%;
+  --chart-1: 151 75% 30%;
+  --chart-2: 189 85% 36%;
+  --chart-3: 261 88% 59%;
+  --chart-4: 38 95% 45%;
+  --chart-5: 326 82% 53%;
+  --win: 151 75% 30%;
   --loss: 350 72% 44%;
+  --radius: 0.625rem;
   min-height: 100dvh;
   color: hsl(var(--foreground));
-  background: transparent;
-  font-family: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Geist Variable', 'Geist', system-ui, sans-serif;
 }
 
 .dark .dashboard-shell,
 .dark body:has(.dashboard-shell) {
   color-scheme: dark;
-  --background: 222 38% 3%;
-  --foreground: 165 22% 96%;
-  --card: 222 27% 6%;
-  --card-foreground: 165 22% 96%;
-  --popover: 222 28% 6%;
-  --popover-foreground: 165 22% 96%;
-  --primary: 92 100% 64%;
-  --primary-to: 181 100% 55%;
-  --primary-foreground: 222 38% 3%;
-  --secondary: 222 22% 10%;
-  --secondary-foreground: 165 22% 96%;
-  --muted: 222 20% 9%;
-  --muted-foreground: 215 15% 66%;
-  --accent: 181 100% 62%;
-  --accent-foreground: 222 38% 3%;
-  --border: 220 18% 15%;
-  --input: 220 18% 16%;
-  --ring: 92 100% 64%;
-  --sidebar: 222 42% 3%;
-  --sidebar-foreground: 215 15% 66%;
-  --sidebar-primary: 92 100% 64%;
-  --sidebar-primary-foreground: 222 38% 3%;
-  --sidebar-accent: 222 22% 10%;
-  --sidebar-accent-foreground: 165 22% 96%;
-  --sidebar-border: 220 18% 14%;
-  --sidebar-ring: 92 100% 64%;
-  --chart-1: 92 100% 64%;
-  --chart-2: 181 100% 62%;
-  --chart-3: 220 14% 62%;
-  --chart-4: 220 14% 45%;
-  --chart-5: 220 14% 30%;
-  --win: 143 78% 55%;
-  --loss: 350 90% 66%;
-}
-
-/* The public starfield has a fixed dark ground. The terminal follows its mode. */
-.app-starfield--terminal {
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
-}
-
-.dashboard-main-shell {
-  min-width: 0;
-  background:
-    linear-gradient(90deg, hsl(var(--foreground) / 0.022) 1px, transparent 1px),
-    linear-gradient(180deg, hsl(var(--foreground) / 0.022) 1px, transparent 1px),
-    radial-gradient(circle at 12% 4%, hsl(var(--primary) / 0.09), transparent 30rem),
-    radial-gradient(circle at 92% 16%, hsl(var(--accent) / 0.065), transparent 28rem),
-    hsl(var(--background) / 0.88);
-  background-size: 72px 72px, 72px 72px, auto, auto, auto;
-}
-
-.dashboard-sidebar {
-  contain: layout;
-  background: linear-gradient(180deg, hsl(var(--sidebar) / 0.94), hsl(var(--background) / 0.9));
-  border-right: 1px solid hsl(var(--sidebar-border));
-  box-shadow: 18px 0 56px -42px hsl(var(--primary) / 0.24);
-  will-change: width;
-}
-
-.dashboard-sidebar [data-slot="sidebar-inner"] {
-  background: linear-gradient(180deg, hsl(var(--sidebar) / 0.94), hsl(var(--background) / 0.9));
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
-
-.dark .dashboard-sidebar {
-  background: linear-gradient(180deg, hsl(222 44% 2% / 0.92), hsl(222 38% 3% / 0.88));
-  border-right-color: hsl(var(--sidebar-border));
-  box-shadow: 18px 0 56px -42px hsl(var(--primary) / 0.28);
-}
-
-.dark .dashboard-sidebar [data-slot="sidebar-inner"] {
-  background: linear-gradient(180deg, hsl(222 44% 2% / 0.92), hsl(222 38% 3% / 0.88));
+  --background: 240 5% 6%;
+  --foreground: 240 5% 96%;
+  --card: 240 4% 9%;
+  --card-foreground: 240 5% 96%;
+  --popover: 240 4% 11%;
+  --popover-foreground: 240 5% 96%;
+  --primary: 147 86% 59%;
+  --primary-to: 147 86% 59%;
+  --primary-foreground: 240 5% 6%;
+  --secondary: 240 4% 14%;
+  --secondary-foreground: 240 5% 96%;
+  --muted: 240 4% 13%;
+  --muted-foreground: 240 4% 65%;
+  --accent: 260 95% 72%;
+  --accent-foreground: 240 5% 6%;
+  --border: 240 4% 19%;
+  --input: 240 4% 25%;
+  --ring: 147 86% 59%;
+  --sidebar: 240 5% 7%;
+  --sidebar-foreground: 240 4% 65%;
+  --sidebar-primary: 147 86% 59%;
+  --sidebar-primary-foreground: 240 5% 6%;
+  --sidebar-accent: 240 4% 14%;
+  --sidebar-accent-foreground: 240 5% 96%;
+  --sidebar-border: 240 4% 18%;
+  --sidebar-ring: 147 86% 59%;
+  --chart-1: 147 86% 59%;
+  --chart-2: 189 94% 55%;
+  --chart-3: 263 95% 72%;
+  --chart-4: 43 100% 58%;
+  --chart-5: 326 95% 67%;
+  --win: 147 75% 60%;
+  --loss: 350 90% 70%;
 }
 
 .theme-obsidian-teal .dashboard-shell,
@@ -543,348 +502,152 @@ body:has(.dashboard-shell) {
   --chart-1: 44 100% 64%;
 }
 
+
+.app-starfield--terminal { background: hsl(var(--background)); color: hsl(var(--foreground)); }
+.dashboard-shell { isolation: isolate; background: hsl(var(--background)); }
+.dashboard-main-shell {
+  min-width: 0;
+  background-color: hsl(var(--background));
+  background-image: radial-gradient(hsl(var(--foreground) / 0.065) 0.7px, transparent 0.7px);
+  background-size: 18px 18px;
+}
+.dashboard-sidebar { contain: layout; border-right: 1px solid hsl(var(--sidebar-border)); }
+.dashboard-sidebar,
+.dashboard-sidebar [data-slot="sidebar-inner"] { background: hsl(var(--sidebar)); }
 .dashboard-shell :is(h1, h2, h3, h4, h5, h6) {
+  /* Override the legacy global Handjet heading rule. */
   font-family: 'Geist Variable', 'Geist', system-ui, sans-serif !important;
+  font-variation-settings: normal;
+  letter-spacing: -0.025em !important;
 }
-
+.dashboard-shell [data-heading-motion] { opacity: 1; filter: none; transform: none; transition: none; }
+.dashboard-shell :is(.figure, .font-mono) { font-variant-numeric: tabular-nums; }
+.dashboard-shell h1 { font-size: clamp(1.5rem, 2.2vw, 2rem) !important; font-weight: 600 !important; line-height: 1.2 !important; }
+.dashboard-shell [data-slot="sidebar-group-label"],
+.dashboard-command-bar p:first-child,
+.dashboard-brand > span:last-child > span:last-child {
+  font-family: inherit; text-transform: none; letter-spacing: 0; font-size: 0.75rem;
+}
 .dashboard-command-bar,
-.dashboard-mobile-header {
-  background: hsl(var(--background) / 0.78);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  backdrop-filter: blur(22px) saturate(150%);
-  box-shadow: 0 18px 50px -42px hsl(var(--primary) / 0.32);
-}
-
-.dashboard-brand-mark {
-  box-shadow: inset 0 1px 0 hsl(var(--foreground) / 0.08), 0 0 24px hsl(var(--primary) / 0.08);
-}
-
+.dashboard-mobile-header { background: hsl(var(--sidebar) / 0.95); backdrop-filter: blur(16px); }
 .dashboard-command-chip,
 .dashboard-status-panel,
-.dashboard-profile-row {
-  background: linear-gradient(145deg, hsl(var(--card)), hsl(var(--muted) / 0.72));
-  box-shadow: inset 0 1px 0 hsl(var(--foreground) / 0.035);
-}
-
-.dashboard-nav-item {
-  position: relative;
-  border: 1px solid transparent;
-  transform: translateZ(0);
-  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms var(--apple-ease), box-shadow 180ms ease !important;
-}
-
+.dashboard-profile-row { background: hsl(var(--card)); box-shadow: none; }
+.dashboard-nav-item { border: 1px solid transparent; transition: background-color 160ms, color 160ms; }
 .dashboard-nav-item[data-active="true"] {
-  border-color: hsl(var(--primary) / 0.18);
-  color: hsl(var(--primary));
-  background: linear-gradient(90deg, hsl(var(--primary) / 0.13), hsl(var(--accent) / 0.035));
-  box-shadow: inset 0 1px 0 hsl(var(--foreground) / 0.04), 0 14px 32px -24px hsl(var(--primary) / 0.58);
+  border-color: hsl(var(--primary) / 0.15);
+  color: hsl(var(--primary)); background: hsl(var(--primary) / 0.09);
 }
-
-.dashboard-nav-item[data-active="true"]::before {
-  position: absolute;
-  inset-block: 0.55rem;
-  left: -0.3rem;
-  width: 2px;
-  border-radius: 999px;
-  background: hsl(var(--primary));
-  box-shadow: 0 0 14px hsl(var(--primary) / 0.82);
-  content: '';
+.dashboard-nav-item:hover { background: hsl(var(--sidebar-accent)); }
+.dashboard-content { container-type: inline-size; }
+.dashboard-overview { container-type: inline-size; }
+.dashboard-page-heading { flex-wrap: wrap; row-gap: 1rem; padding-block: 0.5rem; }
+.dashboard-kpi-grid { gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dashboard-shell [data-slot="card"],
+.dashboard-shell .dashboard-ruled-section {
+  --card-spacing: 1.25rem;
+  min-width: 0;
+  border: 1px solid hsl(var(--border));
+  border-radius: 28px;
+  background: hsl(var(--card));
+  box-shadow: 0 2px 3px hsl(240 10% 10% / 0.025);
 }
-
-.dashboard-shell [data-slot="card"] {
-  position: relative;
-  background: linear-gradient(145deg, hsl(var(--card)), hsl(var(--muted) / 0.42));
-  border-color: hsl(var(--border));
-  box-shadow: inset 0 1px 0 hsl(var(--foreground) / 0.035), 0 22px 48px -42px hsl(var(--primary) / 0.2) !important;
-  transition: transform 200ms var(--apple-ease), border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease !important;
+.dashboard-stat-card { min-height: 9rem; }
+.dashboard-stat-card [data-slot="card-content"] { min-height: 6.5rem; justify-content: space-between; }
+.dashboard-stat-card [data-slot="card-content"] > span:first-child { font-size: 0.8125rem; font-weight: 400; }
+.dashboard-stat-card [data-slot="card-content"] > div { flex-wrap: wrap; row-gap: 0.65rem; }
+.dashboard-stat-card [data-slot="card-content"] > div > .figure:first-child {
+  font-size: clamp(1.6rem, 2.5cqi, 2.5rem); letter-spacing: -0.055em; line-height: 1.15;
+  overflow-wrap: anywhere;
 }
-
-.dashboard-stat-card {
-  min-height: 7.75rem;
+.dashboard-stat-card > button { border-radius: inherit; }
+.dashboard-stat-card > button:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+.dashboard-section-card { height: 100%; }
+.dashboard-section-card [data-slot="card-header"] { padding-top: 0; gap: 0.5rem; }
+.dashboard-section-card [data-slot="card-title"] { font-size: 1rem; font-weight: 600; }
+.dashboard-section-card h2 { font-size: inherit; font-weight: inherit; }
+.dashboard-section-card [data-slot="card-footer"] { background: hsl(var(--muted) / 0.5); }
+.dashboard-shell .dashboard-ruled-section { padding: 1.25rem; }
+.dashboard-shell .dashboard-ruled-section > div:first-child h2 { font-size: 1rem; font-weight: 600; }
+.analytics-bento { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.analytics-bento > * { min-width: 0; }
+.analytics-bento .dashboard-section-card [data-slot="card-content"] { flex: 1; }
+.dashboard-equity-panel [data-slot="card-content"] > div {
+  height: 300px; min-height: 300px; padding: 0.75rem;
+  background: hsl(var(--muted) / 0.45); border: 1px solid hsl(var(--border)); border-radius: 18px;
 }
-
-.dashboard-stat-card::before {
-  position: absolute;
-  top: 0;
-  right: 1rem;
-  left: 1rem;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.72), transparent);
-  opacity: 0.52;
-  content: '';
+.dashboard-activity [data-slot="tabs-list"] { margin-bottom: 0.5rem; }
+.dashboard-shell :is(th, td) { padding-block: 0.875rem; }
+.dashboard-shell th { font-family: inherit; font-weight: 500; text-transform: none; letter-spacing: 0; }
+.dashboard-shell tbody tr:hover { background: hsl(var(--muted) / 0.65); }
+.dashboard-shell :is(input, textarea, [data-slot="select-trigger"], [data-slot="setup-combobox-trigger"]) {
+  background: hsl(var(--muted) / 0.55); border-radius: 10px;
+  transition: border-color 160ms, box-shadow 160ms;
 }
-
-.dashboard-stat-card [data-slot="card-content"] {
-  justify-content: space-between;
-  min-height: 5.7rem;
+.dashboard-shell :is(input, textarea, [data-slot="select-trigger"]):focus-visible {
+  border-color: hsl(var(--ring)); outline: 2px solid hsl(var(--ring) / 0.35); outline-offset: 2px;
 }
-
-.dashboard-section-card [data-slot="card-header"] {
-  background: linear-gradient(90deg, hsl(var(--foreground) / 0.018), transparent 56%);
-}
-
-.dashboard-section-card [data-slot="card-footer"] {
-  background: hsl(var(--muted) / 0.58);
-}
-
-.dashboard-trade-card [data-slot="card"] {
-  border-color: hsl(var(--primary) / 0.2);
-  box-shadow: inset 0 1px 0 hsl(var(--foreground) / 0.04), 0 22px 54px -34px hsl(var(--primary) / 0.24) !important;
-}
-
 .dashboard-trade-rail,
 .dashboard-trade-card,
 .dashboard-trade-card [data-slot="card"],
 .dashboard-trade-card [data-slot="card-content"],
 .dashboard-trade-fields,
 .dashboard-trade-fields > *,
-.dashboard-trade-field-grid > [data-slot="field"] {
-  min-width: 0;
-}
-
-.dashboard-trade-card [data-slot="tabs-list"] {
-  display: grid;
-  width: 100%;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
+.dashboard-trade-field-grid > [data-slot="field"] { min-width: 0; }
+.dashboard-trade-card [data-slot="tabs-list"] { display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .dashboard-trade-card [data-slot="tabs"],
-.dashboard-trade-card [data-slot="tabs-content"] {
-  width: 100%;
-  min-width: 0;
-}
-
-.dashboard-trade-card [data-slot="tabs"] {
-  flex-direction: column;
-}
-
-.dashboard-trade-direction {
-  border-color: currentColor;
-  background: transparent;
-  opacity: 1;
-  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, opacity 180ms ease !important;
-}
-
-.dashboard-trade-direction-buy {
-  color: hsl(var(--win));
-}
-
-.dashboard-trade-direction-sell {
-  color: hsl(var(--loss));
-}
-
-.dashboard-trade-direction[data-selected="true"] {
-  opacity: 1;
-}
-
-.dashboard-trade-direction-buy[data-selected="true"] {
-  border-color: hsl(var(--win) / 0.48);
-  background: hsl(var(--win) / 0.14);
-  box-shadow: inset 0 0 0 1px hsl(var(--win) / 0.08), 0 0 20px hsl(var(--win) / 0.1);
-}
-
-.dashboard-trade-direction-sell[data-selected="true"] {
-  border-color: hsl(var(--loss) / 0.48);
-  background: hsl(var(--loss) / 0.14);
-  box-shadow: inset 0 0 0 1px hsl(var(--loss) / 0.08), 0 0 20px hsl(var(--loss) / 0.1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .dashboard-trade-direction:hover {
-    opacity: 1;
-  }
-
-  .dashboard-trade-direction-buy:hover {
-    background: hsl(var(--win) / 0.1);
-  }
-
-  .dashboard-trade-direction-sell:hover {
-    background: hsl(var(--loss) / 0.1);
-  }
-}
-
-.dashboard-trade-card [data-slot="tabs-trigger"] {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.dashboard-trade-card :is([data-slot="input"], [data-slot="select-trigger"], [data-slot="setup-combobox-trigger"]) {
-  width: 100%;
-  min-height: 2.625rem;
-}
-
-.dashboard-trade-fields [data-slot="field-label"] {
-  min-height: 1.125rem;
-  align-items: center;
-}
-
-.dashboard-shell :is(input, textarea, [data-slot="select-trigger"]) {
-  background: hsl(var(--background) / 0.64);
-  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease !important;
-}
-
-.dashboard-shell :is(input, textarea, [data-slot="select-trigger"]):focus-visible {
-  border-color: hsl(var(--primary) / 0.64) !important;
-  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.1), 0 0 24px hsl(var(--primary) / 0.075) !important;
-}
-
-.dashboard-floating-dock {
-  background: hsl(var(--card) / 0.9);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  backdrop-filter: blur(22px) saturate(150%);
-  box-shadow: 0 18px 52px hsl(var(--foreground) / 0.16), 0 0 26px hsl(var(--primary) / 0.08);
-}
-
-.dashboard-floating-dock-item[aria-current="page"] {
-  box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.2), 0 0 18px hsl(var(--primary) / 0.08);
-}
-
-/* Magnification is a pointer affordance; touch and keyboard targets stay put. */
-@media (hover: hover) and (pointer: fine) {
-  .dashboard-floating-dock-item {
-    transform: scale(var(--dock-scale, 1));
-  }
-}
-
-.dashboard-floating-dock-item:focus-visible {
-  transform: none;
-}
-
+.dashboard-trade-card [data-slot="tabs-content"] { width: 100%; min-width: 0; }
+.dashboard-trade-card [data-slot="tabs"] { flex-direction: column; }
+.dashboard-trade-card [data-slot="tabs-trigger"] { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.dashboard-trade-card :is([data-slot="input"], [data-slot="select-trigger"], [data-slot="setup-combobox-trigger"]) { width: 100%; min-height: 2.75rem; }
+.dashboard-trade-fields [data-slot="field-label"] { min-height: 1.125rem; align-items: center; }
+.dashboard-trade-direction { opacity: 1; background: transparent; }
+.dashboard-trade-direction-buy { color: hsl(var(--win)); }
+.dashboard-trade-direction-sell { color: hsl(var(--loss)); }
+.dashboard-trade-direction-buy[data-selected="true"] { border-color: hsl(var(--win) / 0.5); background: hsl(var(--win) / 0.12); }
+.dashboard-trade-direction-sell[data-selected="true"] { border-color: hsl(var(--loss) / 0.5); background: hsl(var(--loss) / 0.12); }
+.dashboard-floating-dock { background: hsl(var(--card) / 0.96); backdrop-filter: blur(16px); box-shadow: 0 8px 30px hsl(0 0% 0% / 0.15); }
+.dashboard-floating-dock-item[aria-current="page"] { background: hsl(var(--primary) / 0.1); }
 .dashboard-mobile-header:focus-within,
-.dashboard-shell nav:focus-within {
-  translate: none;
-  transform: none;
+.dashboard-shell nav:focus-within { translate: none; transform: none; }
+.dashboard-market-strip .apple-glass-panel {
+  border: 1px solid hsl(var(--border)); border-radius: 24px; background: hsl(var(--card)); box-shadow: none;
+  backdrop-filter: none; transform: none;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .dashboard-floating-dock-item {
-    transform: none !important;
-    transition-duration: 0.01ms !important;
-  }
+.dashboard-market-strip .apple-glass-panel:hover { transform: none; box-shadow: none; }
+.dashboard-market-strip .apple-glass-panel :is(h3, h4) { font-weight: 500; }
+.dashboard-market-strip .apple-glass-panel p { text-transform: none; letter-spacing: 0; font-weight: 400; }
+@container (min-width: 800px) {
+  .dashboard-kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dashboard-kpi-grid:has(> :nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .analytics-bento { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 }
-
+@container (min-width: 1100px) {
+  .dashboard-kpi-grid:has(> :nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .dashboard-shell [data-slot="card"] { --card-spacing: 1.5rem; }
+}
 @media (hover: hover) and (pointer: fine) {
-  .dashboard-nav-item:hover {
-    transform: translate3d(3px, 0, 0) !important;
-    border-color: hsl(var(--primary) / 0.12);
-  }
-
-  /* Dashboard panels do not lift or glow on hover.
-     Every box on /app is a shadcn <Card> (data-slot="card"), so this rule lit
-     up the entire dashboard on pointer-over: nothing read as special because
-     everything reacted. Cards that genuinely warrant the treatment opt in with
-     .glow-card below.
-
-     Hover still has to say "this is pointing at something", so the border
-     picks up a hairline — no transform, no shadow, no glow. */
-  .dashboard-shell [data-slot="card"]:not(.glow-card):hover {
-    border-color: hsl(var(--border)) !important;
-  }
-
-  .dashboard-shell [data-slot="card"].glow-card:hover {
-    transform: translate3d(0, -3px, 0) !important;
-    border-color: hsl(var(--primary) / 0.3) !important;
-    box-shadow: inset 0 1px 0 hsl(var(--foreground) / 0.055), 0 28px 62px -38px hsl(var(--primary) / 0.34), 0 0 24px hsl(var(--primary) / 0.045) !important;
-  }
-
-  .dashboard-shell :is(button, a[href]):not(:disabled):hover {
-    filter: brightness(1.06);
-  }
-
-  .dashboard-shell tbody tr:hover {
-    background: hsl(var(--primary) / 0.045);
-  }
+  .dashboard-floating-dock-item { transform: scale(var(--dock-scale, 1)); }
+  .dashboard-floating-dock-item:focus-visible { transform: none; }
 }
-
-@media (hover: none), (pointer: coarse) {
-  .dashboard-shell :is(button, a[href], [role="button"]):not(:disabled):active {
-    transform: scale(0.97) !important;
-    filter: brightness(1.1);
-  }
-
-  .dashboard-shell [data-slot="card"].glow-card:active {
-    transform: scale(0.992) !important;
-    border-color: hsl(var(--primary) / 0.32) !important;
-  }
-
-  .dashboard-shell :is(button, a[href], [role="button"]) {
-    min-height: 44px;
-  }
-}
-
 @media (max-width: 767px) {
-  .dashboard-mobile-header {
-    min-height: calc(3.5rem + env(safe-area-inset-top));
-    padding-top: env(safe-area-inset-top);
-  }
-
-  .dashboard-content {
-    padding-top: calc(5rem + env(safe-area-inset-top));
-  }
-
-  .dashboard-page-heading {
-    align-items: flex-start;
-  }
-
-  .dashboard-stat-card {
-    min-height: 7rem;
-  }
-
-  .dashboard-shell [data-slot="card"]:hover {
-    transform: none !important;
-    box-shadow: none !important;
-  }
+  .dashboard-mobile-header { min-height: calc(3.5rem + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
+  .dashboard-content { padding-top: calc(5rem + env(safe-area-inset-top)); }
+  .dashboard-shell [data-slot="card"] { --card-spacing: 1rem; border-radius: 22px; }
+  .dashboard-stat-card { min-height: 8rem; }
+  .dashboard-shell :is(button, a[href], [role="button"]) { min-height: 44px; }
+  .dashboard-page-heading { align-items: flex-start; }
 }
-
 @media (max-width: 420px) {
-  .dashboard-kpi-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  .dashboard-kpi-grid { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-stat-card { min-height: auto; }
+  .dashboard-stat-card [data-slot="card-content"] { min-height: 5.5rem; }
 }
-
-@media (max-width: 380px) {
-  .dashboard-trade-field-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.desktop-profile-card,
-.desktop-profile-card:hover,
-.desktop-profile-card:active {
-  background:
-    linear-gradient(180deg, hsl(var(--background) / 0.66), hsl(var(--background) / 0.44)) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48) !important;
-  border-color: hsl(var(--border) / 0.35) !important;
-  transition:
-    background-color 0.22s ease,
-    border-color 0.22s ease,
-    box-shadow 0.22s ease !important;
-}
-
-.dark .desktop-profile-card,
-.dark .desktop-profile-card:hover,
-.dark .desktop-profile-card:active {
-  background: rgba(255, 255, 255, 0.04) !important;
-  border-color: rgba(255, 255, 255, 0.06) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
-}
-
+@media (max-width: 380px) { .dashboard-trade-field-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) {
-  .dashboard-sidebar,
-  .dashboard-main-shell,
-  .dashboard-nav-item,
-  .dashboard-shell [data-slot="card"],
-  .dashboard-shell :is(button, a[href], input, textarea, [role="button"]) {
-    animation: none !important;
-    transform: none !important;
-    transition-duration: 0.01ms !important;
-  }
+  .dashboard-shell *, .dashboard-floating-dock-item { animation: none !important; transition-duration: 0.01ms !important; }
+  .dashboard-floating-dock-item { transform: none !important; }
 }
-
 @supports (content-visibility: auto) {
-  .history-virtual-item:nth-child(n + 101) {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 180px;
-  }
+  .history-virtual-item:nth-child(n + 101) { content-visibility: auto; contain-intrinsic-size: auto 180px; }
 }

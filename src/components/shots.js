@@ -12,7 +12,7 @@ export const SHOTS = {
   calendar: { alt: 'xaujournal calendar: a month of trading days coloured by realised P&L' },
   history: { alt: 'xaujournal history: every trade with entry, exit, R-multiple and setup tag' },
   journal: { alt: 'xaujournal journal: a day’s notes, mood and rule check next to its trades' },
-  sync: { alt: 'xaujournal broker sync: an MT5 account connected and importing fills automatically' },
+  sync: { alt: 'xaujournal broker sync: an MT5 account connection and trade import' },
 };
 
 export function shotSrc(name) {

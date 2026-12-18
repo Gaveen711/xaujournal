@@ -1,20 +1,19 @@
 /* ————————————————————————————————————————————————————————————————
    Pricing page — the rate card. Prefix: xpr-
 
-   Sits on the Vitrine system (PublicSite.css) and adds only what a rate
+   Sits on the shared public styles and adds only what a rate
    card needs: a billing switch, two plates whose rows line up, the price
    crossfade, the "what Pro adds" captures, a ledger comparison.
 
-   Amber on this page reports exactly two things: which billing interval
-   is live, and the saving that applies when it is. Everything else is
-   bone, ink-2 or hairline.
+   Lime marks the selected billing interval, the savings, and the primary action.
    ———————————————————————————————————————————————————————————————— */
 
 /* ————————————————————————— cover ————————————————————————— */
 
 /* The switch has to sit close to the plates it drives, so the cover gives
    back most of its bottom padding and the plates section starts flush. */
-.xj-cover.xpr-cover { padding-bottom: clamp(36px, 4vw, 52px); }
+.xj-cover.xpr-cover { padding-bottom: clamp(30px, 4vw, 52px); }
+.xpr-cover .xj-h1 { max-width: 13ch; }
 
 .xpr-cover-grid { display: grid; gap: 28px 64px; align-items: end; }
 
@@ -64,7 +63,7 @@
   width: calc(50% - 3px);
   border: 1px solid var(--xj-glass-line);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--xj-signal-soft);
   box-shadow: inset 0 1px 0 var(--xj-glass-highlight);
   transition: transform 320ms cubic-bezier(0.2, 0.7, 0.3, 1);
 }

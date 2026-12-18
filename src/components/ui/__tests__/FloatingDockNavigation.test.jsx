@@ -30,6 +30,18 @@ describe('FloatingDockNavigation', () => {
     expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('href', '/app/settings');
   });
 
+  it('marks only Settings current on a nested app route', () => {
+    render(
+      <MemoryRouter initialEntries={['/app/settings']}>
+        <FloatingDockNavigation items={items.map((item) => ({ ...item, active: item.name === 'Settings' }))} />
+      </MemoryRouter>
+    );
+
+    expect(screen.getAllByRole('link').filter((link) => link.getAttribute('aria-current') === 'page'))
+      .toEqual([screen.getByRole('link', { name: 'Settings' })]);
+    expect(screen.getByRole('link', { name: 'Home' })).not.toHaveClass('active');
+  });
+
   it('supplies pointer magnification without forcing an inline transform', () => {
     renderDock();
 

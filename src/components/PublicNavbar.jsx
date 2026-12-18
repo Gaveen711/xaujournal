@@ -5,10 +5,10 @@ import { formatUtc, useUtcClock } from '../lib/goldSessions';
 import { CTAButton, Wordmark } from './PublicSite';
 
 const NAV_LINKS = [
-  { to: '/', label: 'Product', index: '01' },
-  { to: '/blogs', label: 'Blog', index: '02' },
-  { to: '/pricing', label: 'Pricing', index: '03' },
-  { to: '/contact', label: 'Contact', index: '04' },
+  { to: '/', label: 'Product' },
+  { to: '/pricing', label: 'Pricing' },
+  { to: '/blogs', label: 'Resources' },
+  { to: '/contact', label: 'Contact' },
 ];
 
 function MenuClock() {
@@ -26,6 +26,14 @@ export function PublicNavbar() {
   const burgerRef = useRef(null);
   const menuRef = useRef(null);
   const lastScrollYRef = useRef(0);
+  const onHome = location.pathname === '/' || location.pathname === '/home';
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 940px)');
+    const closeOnDesktop = (event) => { if (event.matches) setMenuOpen(false); };
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
+  }, []);
 
   useEffect(() => {
     let frameId = 0;
@@ -152,6 +160,7 @@ export function PublicNavbar() {
                   </NavLink>
                 </li>
               ))}
+              {onHome && <li><a href='#how-it-works'>How it works</a></li>}
             </ul>
 
             <div className='xj-nav-cta'>
@@ -183,8 +192,12 @@ export function PublicNavbar() {
           aria-label='Site menu'
           aria-hidden={!menuOpen}
         >
+          <button className='xj-menu-dismiss' type='button' tabIndex={menuOpen ? 0 : -1} onClick={() => {
+            setMenuOpen(false);
+            burgerRef.current?.focus();
+          }}>Close menu</button>
           <nav aria-label='Mobile'>
-            {NAV_LINKS.map(({ to, label, index }) => (
+            {NAV_LINKS.map(({ to, label }) => (
               <NavLink
                 key={to}
                 to={to}
@@ -196,16 +209,15 @@ export function PublicNavbar() {
                 }}
                 className={({ isActive }) => (isActive ? 'is-active' : undefined)}
               >
-                <small aria-hidden="true">{index}</small>
                 {label}
               </NavLink>
             ))}
+            {onHome && <a href='#how-it-works' tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)}>How it works</a>}
             <NavLink
               to='/login?mode=signin'
               tabIndex={menuOpen ? 0 : -1}
               onClick={() => setMenuOpen(false)}
             >
-              <small aria-hidden="true">05</small>
               Sign in
             </NavLink>
           </nav>

@@ -16,12 +16,12 @@
 const CSS = `
 .xj-nav-skeleton{position:fixed;inset:0 0 auto;z-index:60;border-bottom:1px solid transparent}
 .xj-nav-skeleton>div{display:flex;align-items:center;justify-content:space-between;gap:24px;
-width:min(100% - 40px,1200px);margin-inline:auto;height:66px;
+width:min(100% - 40px,1320px);margin-inline:auto;height:66px;
 font-family:'Geist Variable','Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
-font-size:1.02rem;font-weight:500;letter-spacing:-0.028em;color:#e8e6e1;white-space:nowrap;
+font-size:1.02rem;font-weight:500;letter-spacing:-0.028em;color:#f3f5ee;white-space:nowrap;
 line-height:1.6}
-.xj-nav-skeleton b{font-weight:500;color:#e0a33e}
-@media(min-width:720px){.xj-nav-skeleton>div{width:min(100% - 64px,1200px)}}
+.xj-nav-skeleton b{font-weight:500;color:#d7f542}
+@media(min-width:720px){.xj-nav-skeleton>div{width:min(100% - 64px,1320px)}}
 `;
 
 export function PublicNavSkeleton() {

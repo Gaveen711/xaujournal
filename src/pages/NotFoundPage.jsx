@@ -1,5 +1,8 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { PublicNavbar } from '../components/PublicNavbar';
+import { PublicFooter } from '../components/FooterNav';
+import './PublicSite.css';
 
 /**
  * Unknown URLs used to render `<Navigate to="/" />`, so every mistyped or stale
@@ -12,7 +15,7 @@ import { Link } from 'react-router-dom';
  * the one place in the app that sets noindex — it is removed again on the next
  * route change by applyPageSEO().
  */
-export function NotFoundPage() {
+export function NotFoundPage({ embedded = false }) {
   useEffect(() => {
     document.title = 'Page not found — xaujournal';
 
@@ -38,22 +41,17 @@ export function NotFoundPage() {
   }, []);
 
   return (
-    <main
-      style={{
-        minHeight: '70vh',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 16,
-        padding: 24,
-        textAlign: 'center',
-      }}
-    >
-      <p style={{ fontFamily: 'ui-monospace, Consolas, monospace', fontSize: '0.8rem', opacity: 0.6 }}>404</p>
-      <h1 style={{ fontSize: '1.6rem', fontWeight: 500, margin: 0 }}>That page does not exist.</h1>
-      <p style={{ opacity: 0.7, margin: 0 }}>The link may be out of date, or the address mistyped.</p>
-      <Link to="/" style={{ textDecoration: 'underline' }}>Back to xaujournal</Link>
-    </main>
+    <>
+      {!embedded && <PublicNavbar />}
+      <main className='xj public-not-found'>
+        <div className='public-not-found-card'>
+          <p className='public-not-found-code'>404</p>
+          <h1>That page does not exist.</h1>
+          <p>The link may be out of date, or the address mistyped.</p>
+          <Link to="/">Back to xaujournal</Link>
+        </div>
+      </main>
+      {!embedded && <PublicFooter />}
+    </>
   );
 }

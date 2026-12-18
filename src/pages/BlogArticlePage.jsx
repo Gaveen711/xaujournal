@@ -166,7 +166,7 @@ function MissingArticle() {
     <>
       <PublicNavbar />
       <div className='xj xba-missing' data-ux-skip='true'>
-        <NotFoundPage />
+        <NotFoundPage embedded />
       </div>
       <PublicFooter />
     </>

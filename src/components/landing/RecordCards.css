@@ -1,0 +1,106 @@
+.record-hero { display: grid; grid-template-rows: minmax(250px, 1fr) auto; min-width: 0; gap: 12px; }
+.lp .record-photo { position: relative; min-height: 270px; overflow: hidden; border-radius: 20px; background: #38382d; }
+.record-photo img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
+.record-photo figcaption { position: absolute; bottom: 16px; left: 18px; display: flex; align-items: center; gap: 9px; color: #fff; background: #111511e8; border-radius: 8px; padding: 8px 11px; font-size: .8rem; }
+.record-photo figcaption span { font-family: var(--xj-mono); color: var(--xj-signal); }
+.record-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lp .record-tile { display: grid; padding: clamp(16px, 2vw, 28px); border-radius: 18px; background: var(--xj-raise); color: var(--xj-ink); }
+.lp .record-tile.bright { color: var(--xj-void); background: var(--xj-signal); }
+.record-tile > span, .record-ticket > span { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .85rem; }
+.record-tile svg, .record-ticket svg { width: 17px; height: 17px; }
+.record-tile strong { font-size: clamp(2.8rem, 5vw, 4.7rem); font-weight: 520; line-height: 1; letter-spacing: -.08em; margin: 18px 0 5px; }
+.record-feature-icons { display: flex; align-items: center; justify-content: space-between; }
+.record-feature-icons svg:last-child { width: 16px; height: 16px; color: var(--xj-mute); }
+.lp-feature:hover, .record-tile:hover { outline: 1px solid var(--xj-signal); outline-offset: -1px; }
+.lp .record-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; }
+.record-card { padding: clamp(18px, 2.5vw, 36px); }
+.lp .record-title { display: flex; align-items: center; gap: 10px; font-size: 1.1rem !important; }
+.record-title svg { width: 19px; height: 19px; color: var(--xj-signal); }
+.record-total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; margin: 30px 0 18px; }
+.record-total strong, .record-ticket strong { font-size: clamp(3rem, 5.8vw, 5.5rem); font-weight: 520; line-height: 1; letter-spacing: -.075em; font-variant-numeric: tabular-nums; }
+.record-total span, .record-axis, .record-week > span { color: var(--xj-mute); font-size: .82rem; }
+.record-curve { width: 100%; height: 145px; display: block; color: var(--xj-signal); background: repeating-linear-gradient(to top, var(--xj-line) 0 1px, transparent 1px 25%); }
+.record-axis, .record-week { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.record-axis { padding-top: 8px; }
+.record-sessions { display: grid; gap: 5px; margin-top: 24px; }
+.record-sessions button, .record-days button, .record-timeline button, .record-billing button, .record-week button { min-height: 44px; cursor: pointer; }
+.record-sessions button { display: flex; justify-content: space-between; align-items: center; padding: 0 14px; border: 1px solid var(--xj-line); border-radius: 8px; background: var(--xj-ground); }
+.record-sessions button[aria-pressed=true], .record-billing button[aria-pressed=true] { background: var(--xj-signal); color: var(--xj-void); }
+.lp .record-summary { margin-top: 15px; font-size: .88rem; }
+.record-week { min-height: 44px; margin: 14px 0; }
+.record-week > div { display: flex; gap: 3px; }
+.record-week button { display: grid; place-items: center; width: 44px; border: 1px solid var(--xj-line-2); border-radius: 8px; }
+.record-week svg { width: 16px; height: 16px; }
+.record-week button:disabled { opacity: .3; cursor: default; }
+.record-days { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px; }
+.record-days button { display: grid; justify-items: center; gap: 9px; padding: 12px 2px; background: var(--xj-ground); border: 1px solid var(--xj-line); border-radius: 9px; }
+.record-days button[aria-pressed=true] { border-color: var(--xj-signal); }
+.record-days small, .record-days span { font-size: .75rem; }
+.record-days strong { font-size: 1.35rem; }
+.record-days [data-tone=gain] span, .record-fills [data-tone=gain] { color: #8edbb2; }
+.record-days [data-tone=loss] span, .record-fills [data-tone=loss] { color: #ffaaa3; }
+.record-fills { padding: 0; list-style: none; margin: 0; }
+.record-fills li { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 6px; border-top: 1px solid var(--xj-line); padding: 10px 0; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.record-fills li > span { color: var(--xj-mute); }
+.record-replay { overflow: hidden; }
+.record-timeline { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--xj-line); padding: 10px; gap: 4px; }
+.record-timeline button { flex: 1 1 90px; padding: 10px; border-radius: 9px; text-align: left; }
+.record-timeline button span { display: block; font-size: .75rem; color: var(--xj-mute); }
+.record-timeline button[aria-pressed=true] { background: var(--xj-raise); box-shadow: inset 0 -2px var(--xj-signal); }
+.record-timeline .record-play { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 0 1 auto; color: var(--xj-signal); }
+.record-play svg { width: 16px; height: 16px; }
+.record-replay-body { display: grid; grid-template-columns: 1fr .85fr; align-items: center; gap: 28px; padding: clamp(20px, 4vw, 60px); }
+.lp .record-replay-body h3 { font-size: clamp(1.8rem, 3vw, 3rem) !important; margin: 8px 0; }
+.record-ticket { display: grid; gap: 20px; padding: clamp(18px, 3vw, 38px); background: var(--xj-raise); border-radius: 15px; }
+.record-progress { display: flex; gap: 5px; }
+.record-progress i { height: 4px; flex: 1; background: var(--xj-line-2); }
+.record-progress i[data-on=true] { background: var(--xj-signal); }
+.record-billing { display: flex; justify-self: end; padding: 4px; gap: 4px; border: 1px solid var(--xj-line); border-radius: 12px; }
+.record-billing button { border-radius: 8px; padding: 0 15px; }
+@media (max-width: 980px) {
+  .record-hero { grid-template-columns: 1.35fr 1fr; grid-template-rows: auto; }
+  .record-tiles { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .lp .record-grid, .record-replay-body { grid-template-columns: minmax(0,1fr); }
+  .record-billing { justify-self: start; }
+}
+@media (max-width: 560px) {
+  .record-hero { grid-template-columns: 1fr; }
+  .record-tiles { grid-template-columns: 1fr 1fr; }
+  .lp .record-photo { min-height: 220px; }
+  .record-timeline button { flex-basis: 36%; }
+  .record-timeline .record-play { flex-basis: 100%; }
+  .record-card { padding: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .record-sessions button, .record-days button { transition: background-color 160ms, border-color 160ms; }
+  .record-tile svg { transition: transform 160ms; }
+  .record-tile:hover svg { transform: translate(2px,-2px); }
+}
+.record-controls { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 4px; }
+.record-controls button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #171a16; color: var(--xj-signal); cursor: pointer; }
+.record-controls svg { width: 18px; height: 18px; }
+.record-controls button:disabled { color: var(--xj-mute); cursor: default; }
+.record-tiles .record-tile { min-width: 0; align-content: start; }
+.record-tile strong { font-variant-numeric: tabular-nums; font-size: clamp(2rem, 4vw, 4rem); }
+.record-tile small { align-self: end; line-height: 1.4; font-family: var(--xj-mono); }
+.record-tile [data-tone=gain] { color: #8edbb2; }
+.record-tile [data-tone=loss] { color: #ffaaa3; }
+.record-tile .record-spark { width: 100%; height: 36px; margin: 4px 0 10px; }
+.record-spark path { fill: none; stroke: currentColor; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.record-spark path:first-child { opacity: .2; }
+.record-controls button:focus-visible, .record-tile:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .record-spark path { transition: clip-path .6s ease-out; }
+  .record-tile strong, .record-fills li { animation: record-close .35s ease-out both; }
+  .record-fills li:nth-child(2) { animation-delay: 60ms; }
+  .record-fills li:nth-child(3) { animation-delay: 120ms; }
+  .record-curve { animation: record-trace .65s ease-out; }
+  .record-tile { transition: transform .2s; }
+  .record-tile:focus-visible { transform: translateY(-3px); }
+  @media (hover: hover) { .record-tile:hover { transform: translateY(-3px); } }
+}
+@keyframes record-close { from { opacity: .5; transform: translateY(5px); } }
+@keyframes record-trace { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

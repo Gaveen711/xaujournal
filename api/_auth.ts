@@ -12,7 +12,7 @@ import { hasPaidAccess } from '../src/lib/entitlements.js'
  * to show Pro UI whose broker calls then 403'd.
  */
 export function isSyncAllowed(userData: any): boolean {
-  return hasPaidAccess(userData)
+  return userData?.disabled !== true && !userData?.deletionState && hasPaidAccess(userData)
 }
 
 /**
@@ -29,7 +29,7 @@ export async function getUidFromContext(c: Context): Promise<string> {
     throw new Error('Missing or malformed Authorization header')
   }
   const token = authHeader.substring(7)
-  const decoded = await admin.auth().verifyIdToken(token)
+  const decoded = await verifyIdToken(token)
   if (!decoded.uid) {
     throw new Error('UID missing from token claims')
   }
@@ -77,5 +77,6 @@ export function assertEmailVerified(c: Context, userData: any): Response | null 
  * Verifies a token directly (useful for custom flows like email alerts).
  */
 export async function verifyIdToken(token: string): Promise<any> {
-  return await admin.auth().verifyIdToken(token)
+  // Firebase also checks deleted/disabled users when revocation checking is on.
+  return await admin.auth().verifyIdToken(token, true)
 }

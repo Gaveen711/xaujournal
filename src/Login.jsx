@@ -180,19 +180,6 @@ function Login() {
           .then(() => setMessage('Check your inbox to verify your email address.'))
           .catch((verifyErr) => console.error('Failed to send verification email:', verifyErr));
 
-        // Write profile details immediately to Firestore without sensitive subscription info
-        await setDoc(doc(db, "users", user.uid), {
-          email: user.email,
-          firstName,
-          lastName,
-          displayName: `${firstName} ${lastName}`,
-          totalTradesLogged: 0,
-          totalJournalsLogged: 0,
-          agreedToTerms: false,
-          country,
-          createdAt: new Date().toISOString()
-        }, { merge: true });
-
         // Retrieve token to authenticate the server call
         try {
           const token = await user.getIdToken();
@@ -212,6 +199,20 @@ function Login() {
             throw initErr;
           }
         }
+
+        // Write profile details immediately to Firestore without sensitive subscription info
+        await setDoc(doc(db, "users", user.uid), {
+          email: user.email,
+          firstName,
+          lastName,
+          displayName: `${firstName} ${lastName}`,
+          totalTradesLogged: 0,
+          totalJournalsLogged: 0,
+          agreedToTerms: false,
+          country,
+          createdAt: new Date().toISOString()
+        }, { merge: true });
+
       } else {
         await signInWithEmailAndPassword(auth, email, password);
       }
@@ -296,6 +297,13 @@ function Login() {
           createdAt: new Date().toISOString(),
         });
       }
+      // Initialize first so profile updates work with both old and new rules.
+      const profileToken = await user.getIdToken();
+      const initResponse = await fetch('/api/init-user', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${profileToken}` },
+      });
+      if (!initResponse.ok) throw new Error('Failed to initialize user subscription.');
       await setDoc(userRef, profileData, { merge: true });
 
       // Trigger Login Alert Email
@@ -314,17 +322,6 @@ function Login() {
           }
         });
 
-        // Initialize user subscription securely on the server
-        const initResponse = await fetch('/api/init-user', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
-          }
-        });
-        if (!initResponse.ok) {
-          throw new Error('Failed to initialize user subscription.');
-        }
       } catch (e) {
         console.error("Failed to trigger post-login actions:", e);
       }

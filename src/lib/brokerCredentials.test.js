@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import {
   accountsKey,
   clearBrokerCredentials,
+  clearSessionPasswordsExcept,
+  getCredentialEpoch,
   readLocalAccounts,
   readSessionPassword,
   secretKey,
@@ -29,7 +31,7 @@ describe('brokerCredentials', () => {
   describe('password is never written to localStorage', () => {
     it('stores account metadata without a password field', () => {
       writeLocalAccounts(UID, [
-        { id: 'broker_1', accountName: 'ICM', platform: 'mt5', server: 'ICM-Live', login: '12345' },
+        { id: 'broker_1', accountName: 'ICM', platform: 'mt5', server: 'ICM-Live', login: '12345', password: 'hunter2' },
       ]);
       const raw = localStorage.getItem(accountsKey(UID));
       expect(raw).not.toContain('password');
@@ -74,6 +76,26 @@ describe('brokerCredentials', () => {
   });
 
   describe('clearBrokerCredentials', () => {
+    it('clears session secrets even if durable storage throws', () => {
+      writeSessionPassword(UID, 'broker_1', 'hunter2');
+      const remove = vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(function (_key) {
+        if (this === localStorage) throw new Error('blocked');
+        Storage.prototype.clear.call(this);
+      });
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      clearBrokerCredentials(UID);
+      expect(sessionStorage.length).toBe(0);
+      remove.mockRestore(); warn.mockRestore();
+    });
+    it('keeps only the current account session and invalidates in-flight writes', () => {
+      writeSessionPassword(UID, 'broker_1', 'keep');
+      writeSessionPassword(OTHER_UID, 'broker_9', 'drop');
+      const before = getCredentialEpoch();
+      clearSessionPasswordsExcept(UID);
+      expect(getCredentialEpoch()).toBeGreaterThan(before);
+      expect(readSessionPassword(UID, 'broker_1')).toBe('keep');
+      expect(readSessionPassword(OTHER_UID, 'broker_9')).toBeNull();
+    });
     it('removes both the metadata and the session password', () => {
       writeLocalAccounts(UID, [{ id: 'broker_1', login: '12345' }]);
       writeSessionPassword(UID, 'broker_1', 'hunter2');

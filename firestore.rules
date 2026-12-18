@@ -55,7 +55,8 @@ service cloud.firestore {
       }
 
       allow create: if isOwner(userId)
-        && request.resource.data.keys().hasOnly(clientWritableUserFields());
+        && request.resource.data.keys().hasOnly(clientWritableUserFields().concat(['requiresEmailVerification']))
+        && request.resource.data.requiresEmailVerification == true;
 
       allow update: if isOwner(userId)
         && request.resource.data.diff(resource.data).affectedKeys()

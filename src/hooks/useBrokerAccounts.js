@@ -7,7 +7,8 @@ import { useAppServices } from '../app/di/AppServicesContext.jsx';
 import {
   readLocalAccounts,
   readSessionPassword,
-  secretKey,
+  clearSessionPasswordsExcept,
+  getCredentialEpoch,
   writeLocalAccounts,
   writeSessionPassword,
 } from '../lib/brokerCredentials.js';
@@ -48,6 +49,7 @@ export function useBrokerAccounts() {
     // cannot publish into a list that now belongs to a different user.
     let disposeSession = null;
     const unsubscribeAuth = auth.onAuthStateChanged((user) => {
+      clearSessionPasswordsExcept(user?.uid);
       unsubscribeUser?.();
       unsubscribeAccounts?.();
       disposeSession?.();
@@ -215,8 +217,10 @@ export function useBrokerAccounts() {
     setError(null);
     const user = auth.currentUser;
     if (!user) throw new Error('Not authenticated');
+    const epoch = getCredentialEpoch();
     try {
       const result = await repository.connectBroker({ accountId: login, password, server, platform: brokerType });
+      if (auth.currentUser?.uid !== user.uid || epoch !== getCredentialEpoch()) return result;
       // Metadata is durable; the password is held only for this tab's session.
       // A reconnect of a previously disconnected account must be visible again.
       removedRef.current.delete(`${user.uid}:${result.accountId}`);
@@ -247,6 +251,7 @@ export function useBrokerAccounts() {
     setError(null);
     const user = auth.currentUser;
     if (!user) throw new Error('Not authenticated');
+    const epoch = getCredentialEpoch();
     const syncKey = `${user.uid}:${accountId}`;
     if (syncingRef.current.has(syncKey)) {
       throw Object.assign(new Error('A broker operation is already running.'), { code: 'broker-busy' });
@@ -272,10 +277,12 @@ export function useBrokerAccounts() {
         server: account.server,
         brokerType: account.platform,
       });
-      if (password) writeSessionPassword(user.uid, accountId, password);
+      if (password && auth.currentUser?.uid === user.uid && epoch === getCredentialEpoch()) {
+        writeSessionPassword(user.uid, accountId, password);
+      }
       return result;
     } catch (operationError) {
-      if (operationError.code === 'broker-credentials') sessionStorage.removeItem(secretKey(user.uid));
+      if (['broker-credentials', 'broker-cleanup'].includes(operationError.code)) clearSessionPasswordsExcept();
       setError(operationError.message);
       throw operationError;
     } finally {
@@ -309,7 +316,7 @@ export function useBrokerAccounts() {
       const remainingLocal = localList.filter((item) => item.id !== accountId);
       writeLocalAccounts(user.uid, remainingLocal);
       // The credential goes with the account it belonged to.
-      sessionStorage.removeItem(secretKey(user.uid));
+      clearSessionPasswordsExcept();
       removedRef.current.add(`${user.uid}:${accountId}`);
       setAccounts((current) => current.filter((item) => item.id !== accountId));
       return result;

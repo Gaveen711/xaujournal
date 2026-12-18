@@ -426,6 +426,9 @@ async function reconcileCanonical(input: {
   expectedUid?: string
   event?: PayPalWebhookEvent
 }) {
+  // A provider response fetched before a newer transaction must not overwrite it.
+  const beforeFetch = await subscriptionRef(input.subscriptionId).get()
+  const expectedVersion = Number(beforeFetch.data()?.reconciliationVersion || 0)
   const subscription = await getPayPalSubscription(input.subscriptionId)
   if (subscription?.id !== input.subscriptionId) throw new Error('PayPal returned a mismatched subscription')
   const identity = await canonicalIdentity(subscription, input.expectedUid)
@@ -453,7 +456,9 @@ async function reconcileCanonical(input: {
     salePaidAt: sale?.paidAt || null,
     lastPaymentTime: lastPayment.time,
   }))
-  if (eventType === 'PAYMENT.SALE.COMPLETED' && !isCompletedSale) {
+  const supersededSale = Boolean(sale && lastPayment.valid && lastPayment.time
+    && Date.parse(lastPayment.time) > Date.parse(sale.paidAt) + 5 * 60 * 1000)
+  if (eventType === 'PAYMENT.SALE.COMPLETED' && !isCompletedSale && !supersededSale) {
     // PayPal can deliver the sale event before GET subscription reflects the
     // new last_payment/next_billing_time. Do not consume the event: a 5xx makes
     // PayPal retry after its canonical subscription view catches up.
@@ -481,8 +486,25 @@ async function reconcileCanonical(input: {
 
     const currentMapping = mappingSnapshot.data() || {}
     const currentUser = userSnapshot.data() || {}
-    const alreadyRecordedSale = Boolean(sale && currentMapping.lastPaymentId === sale.saleId)
+    if (Number(currentMapping.reconciliationVersion || 0) !== expectedVersion) {
+      throw new Error('PayPal reconciliation changed; retry with fresh provider state')
+    }
+    // Any existing sale record is terminal for grant purposes, including a
+    // refund/reversal received before the completion event or a replayed sale.
+    const alreadyRecordedSale = Boolean(sale && (paymentSnapshot?.exists || currentMapping.lastPaymentId === sale.saleId))
+    const olderSale = Boolean(sale && currentMapping.lastPaymentTime
+      && Date.parse(sale.paidAt) <= Date.parse(currentMapping.lastPaymentTime))
+    if (sale && (alreadyRecordedSale || olderSale || supersededSale)) {
+      if (eventRef) transaction.create(eventRef, {
+        provider: PAYPAL_PROVIDER, eventId, eventType, subscriptionId: input.subscriptionId, processedAt: now(),
+      })
+      return { deduped: true, activated: false, uid: identity.uid, data: currentMapping }
+    }
     const activated = isCompletedSale && !alreadyRecordedSale
+    const activeSubscription = currentUser.paypalSubscriptionId || currentUser.subscriptionId || currentUser.subscription?.subscriptionId
+    const ownsCurrentEntitlement = !activeSubscription || activeSubscription === input.subscriptionId
+    const activatesNewerEntitlement = activated && sale && (!currentUser.currentPeriodStart
+      || Date.parse(sale.paidAt) > Date.parse(currentUser.currentPeriodStart))
     const reversalAffectsCurrent = Boolean(reversal && currentMapping.lastPaymentId === reversal.saleId)
     const paidThrough = activated
       ? nextBillingTime
@@ -512,6 +534,7 @@ async function reconcileCanonical(input: {
           ? reversal!.status.toUpperCase()
           : (failure ? 'PAYMENT_FAILED' : currentMapping.paymentStatus || status)),
       updatedAt: now(),
+      reconciliationVersion: expectedVersion + 1,
     }
     if (!mappingSnapshot.exists) mappingPatch.createdAt = now()
     if (activated && sale) {
@@ -636,7 +659,7 @@ async function reconcileCanonical(input: {
       })
     }
 
-    if (activated && sale) {
+    if (activated && sale && (ownsCurrentEntitlement || activatesNewerEntitlement)) {
       transaction.set(userRef, {
         plan: 'pro',
         planExpiry: nextBillingTime,
@@ -678,7 +701,7 @@ async function reconcileCanonical(input: {
         },
         updatedAt: now(),
       }, { merge: true })
-    } else {
+    } else if (ownsCurrentEntitlement) {
       const userPatch: Record<string, any> = {
         paymentProvider: PAYPAL_PROVIDER,
         providerPaymentId: input.subscriptionId,

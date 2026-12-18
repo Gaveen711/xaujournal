@@ -17,7 +17,7 @@ export const DEFAULT_TITLE =
   'Xaujournal | Best Gold Trading Journal for XAUUSD — MT4/MT5 Broker Sync';
 
 export const DEFAULT_DESCRIPTION =
-  'xaujournal is the XAU journal built for gold traders. Auto-sync MT4/MT5 trades, track XAUUSD P&L, session analytics, trade calendar and journaling free to start.';
+  'xaujournal is the XAU journal built for gold traders. Import MT4/MT5 trades, track XAUUSD P&L, session analytics, trade calendar and journaling free to start.';
 
 export const DEFAULT_KEYWORDS =
   'xau journal, XAU journal, gold trading journal, XAUUSD trading journal, XAU USD journal, MT5 trading journal, MT4 trading journal, gold trader journal, XAUUSD analytics, MT4/MT5 broker sync, forex gold journal';
@@ -174,12 +174,12 @@ export const LANDING_FAQ = [
     a: 'An XAU trading journal records every gold (XAUUSD) trade entry, exit, lot size, P&L, session, and notes so you can review performance and improve discipline. xaujournal is built only for gold traders, not generic forex pairs.',
   },
   {
-    q: 'Is xaujournal the best gold trading journal for MT4/MT5?',
-    a: 'xaujournal auto-syncs closed trades from MetaTrader 4 and MetaTrader 5 via our secure broker connection, so you never re-type executions. You get XAUUSD-specific analytics, a P&L calendar, session breakdowns, and manual logging on the free plan.',
+    q: 'Can I import MT4 or MT5 trades?',
+    a: 'Pro lets you import closed trades from a supported MetaTrader 4 or MetaTrader 5 account. For broker-login connections, open the app and start the import from Broker Sync.',
   },
   {
     q: 'How is xaujournal different from a Notion XAU journal template?',
-    a: 'Notion templates are static. xaujournal is a live app with real-time MT4/MT5 sync, structured analytics, and secure cloud storage designed for active XAUUSD traders.',
+    a: 'xaujournal combines a trade history, structured analytics, and a P&L calendar with notes and setup tags for XAUUSD traders.',
   },
   {
     q: 'Do I need Pro to start journaling gold trades?',
@@ -228,7 +228,7 @@ export function buildSoftwareSchema() {
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Web',
     description:
-      'Gold (XAUUSD) trading journal with automated MT4/MT5 broker sync, trade calendar, session analytics, and trade notes.',
+      'Gold (XAUUSD) trading journal with MT4/MT5 trade imports, trade calendar, session analytics, and trade notes.',
     url: SITE_URL,
     offers: [
       { '@type': 'Offer', price: '0', priceCurrency: 'USD', name: 'Free' },
@@ -246,7 +246,7 @@ export function buildSoftwareSchema() {
       },
     ],
     featureList: [
-      'MT4/MT5 broker auto-sync',
+      'MT4/MT5 trade imports',
       'XAUUSD P&L and pip tracking',
       'Trade calendar heatmap',
       'Session analytics (London, New York, Tokyo)',

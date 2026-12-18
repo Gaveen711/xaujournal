@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Check, X } from 'lucide-react';
 
 import { PublicFooter } from '../components/FooterNav';
+import { ProposedPlans } from '../components/ProposedPlans';
 import { PublicNavbar } from '../components/PublicNavbar';
 import { ProTermsModal } from '../components/ProTermsModal';
 import { CTAButton, CTALink, SectionHead, Shot, TextLink } from '../components/PublicSite';
@@ -33,7 +34,7 @@ const FEATURES = [
   { label: 'Calendar, notes and core P&L', free: true, pro: true },
   { label: 'Setup tags and trade notes', free: true, pro: true },
   { label: 'Chart screenshots on every trade', free: false, pro: true },
-  { label: 'MT4/MT5 automatic import', free: false, pro: true },
+  { label: 'MT4/MT5 broker import', free: false, pro: true },
   { label: 'Full session and setup analytics', free: false, pro: true },
   { label: 'Unlimited synced trade history', free: false, pro: true },
   { label: 'TradingView webhooks and API access', free: false, pro: true },
@@ -57,7 +58,7 @@ const PRO_ADDS = [
     shot: 'sync',
     title: 'Broker sync — MT5',
     notes: [
-      ['Fills', 'Connect a supported MT4 or MT5 account once. Closed trades arrive in the journal with entry, exit, size and time already filled — nothing copied by hand.'],
+      ['Fills', 'Import closed trades from a supported MT4 or MT5 account with entry, exit, size and time filled in.'],
       ['Session', 'Each fill is stamped with the session it was opened in — Sydney, Tokyo, London or New York — so the split is there before you open the analytics.'],
       ['Scope', 'Your journal stays account-scoped. A broker connection exists only after you authorise it, and you can remove it from Settings at any time.'],
     ],
@@ -75,8 +76,8 @@ const PRO_ADDS = [
 
 const FAQ = [
   ['What is included in Free?', 'Unlimited manual logging, the P&L calendar, core statistics, setup tags and notes. It is a full journal, not a trial: build the review habit first, pay only for automation and chart screenshots.'],
-  ['Does Free include MT4 or MT5 sync?', 'No. Broker sync is a Pro feature. Free traders enter trades by hand; Pro imports closed trades from a connected MT4 or MT5 account automatically.'],
-  ['Which brokers work with sync?', 'Any broker that runs MT4 or MT5. Pick a server preset or enter your broker’s server name, then sign in with the account login and its investor or trading password.'],
+  ['Does Free include MT4 or MT5 sync?', 'No. Broker sync is a Pro feature. Free traders enter trades by hand; Pro lets you import closed trades from a supported MT4 or MT5 account. With a broker-login connection, start the import from Broker Sync.'],
+  ['Which brokers work with sync?', 'Use a supported MT4 or MT5 broker server. Pick a server preset or enter your broker’s server name, then sign in with the account login and its investor or trading password.'],
   ['When should I move to Pro?', 'Move when copying trades is slowing down your review, or when your sample is large enough that session, setup and execution analytics become useful.'],
   ['Monthly or yearly?', `Monthly is ${PRO_MONTHLY_DISPLAY} a month. Yearly is ${PRO_YEARLY_DISPLAY} billed once — ${PRO_YEARLY_MONTHLY_DISPLAY} a month, $${PRO_YEARLY_SAVINGS} less than twelve monthly payments. Prices are in USD and each plan renews automatically through PayPal.`],
   ['Can I renew or cancel at any time?', 'PayPal renews Pro automatically on your monthly or yearly billing date. Cancel the recurring payment before the next billing date to stop the next charge; access continues through the period already paid for.'],
@@ -191,11 +192,14 @@ function PricingPageContent() {
       <PublicNavbar />
       <div className='xj' data-ux-skip='true'>
         <main data-ux-skip='true'>
+          <div className='xj-shell xpr-proposal'>
+            <ProposedPlans primary />
+          </div>
           <section className='xj-cover xpr-cover' aria-labelledby='pricing-heading'>
             <div className='xj-shell xpr-cover-grid'>
               <div className='xj-settle'>
-                <p className='xj-eyebrow'>Pricing</p>
-                <h1 id='pricing-heading' className='xj-h1'>Pay for the <em>sync</em>, not the journal.</h1>
+                <p className='xj-eyebrow'>Available now</p>
+                <h2 id='pricing-heading' className='xj-h1'>Current <em>plans.</em></h2>
               </div>
               <div className='xj-settle'>
                 <p className='xj-lede'>
@@ -255,8 +259,7 @@ function PricingPageContent() {
                     </div>
                   </div>
                   <p className='xpr-plate-desc'>
-                    For traders past the habit: the fills arrive on their own, the record grows every
-                    session, and the analytics can read all of it.
+                    Import broker trades, attach chart screenshots, and compare your sessions and setups.
                   </p>
                   <div className='xpr-plate-ledger'><FeatureLedger plan='pro' /></div>
                   <div className='xpr-plate-cta'>
@@ -279,8 +282,8 @@ function PricingPageContent() {
                 split
                 eyebrow='What Pro adds'
                 id='pro-adds-heading'
-                title={<>Fills arrive. The <em>pattern</em> shows.</>}
-                lede='Pro is for the trader past the habit. The broker does the typing, the record grows every session, and the analytics get enough sample to answer real questions: which session pays, which setup does not, where the R goes.'
+                title={<>Import your trades. <em>Compare your results.</em></>}
+                lede='Pro adds trade imports and more ways to compare sessions, setups, and results measured in R.'
               />
               <div className='xpr-adds'>
                 {PRO_ADDS.map(({ shot, title, notes }) => (

@@ -39,7 +39,13 @@ jobs:
           cache: npm
       - run: npm ci
       # Each case asserts that a specific attack from the audit is refused.
-      - run: npx vitest run api/_security.test.js
+      - run: npx vitest run api src/Login.security.test.jsx src/lib/brokerCredentials.test.js src/hooks/__tests__/useBrokerAccounts.adopt.test.jsx src/features/auth/hooks/useAuthSession.test.jsx
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm install --global firebase-tools@15.28.2
+      - run: npm run test:rules
 
   secrets:
     name: Secret scan

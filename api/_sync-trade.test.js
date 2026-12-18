@@ -103,6 +103,7 @@ vi.mock('./_firebase.js', () => {
 
   return {
     admin: {
+      auth: () => ({ getUser: async () => ({ disabled: false, emailVerified: true }) }),
       apps: { length: 1 },
       firestore: {
         FieldValue: {
@@ -277,7 +278,7 @@ describe('EA -> Cloud Function -> Firestore (sync-trade)', () => {
     }));
   });
 
-  it('caches the API key and subscription resolution in Vercel KV', async () => {
+  it('rechecks key and entitlement on every request instead of trusting warm caches', async () => {
     const payload = {
       event: 'open',
       positionId: '11111',
@@ -300,11 +301,10 @@ describe('EA -> Cloud Function -> Firestore (sync-trade)', () => {
     const res2 = await executeRequest(payload2);
     expect(res2.statusCode).toBe(200);
 
-    // Verify mockDocGet was not called for auth checks in second request
+    // The second request must read current key and profile as well as the trade.
     const finalGetCount = db.__mocks.mockDocGet.mock.calls.length;
-    // The only DB read should be checking if trade positionId '22222' exists (1 call)
     const dbGetDiff = finalGetCount - initialGetCount;
-    expect(dbGetDiff).toBe(1);
+    expect(dbGetDiff).toBe(3);
   });
 
   it('triggers rate limiting and returns 429 after 500 requests', async () => {

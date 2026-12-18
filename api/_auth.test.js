@@ -2,9 +2,26 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 
 // assertEmailVerified/isEmailVerificationEnforced never touch Firebase; mock the
 // admin module so importing _auth.ts does not pull in firebase-admin.
-vi.mock('./_firebase.js', () => ({ admin: { auth: () => ({}) } }));
+const mocks = vi.hoisted(() => ({ verify: vi.fn() }));
+vi.mock('./_firebase.js', () => ({ admin: { auth: () => ({ verifyIdToken: mocks.verify }) } }));
 
-import { assertEmailVerified, isEmailVerificationEnforced } from './_auth.ts';
+import { assertEmailVerified, isEmailVerificationEnforced, getUidFromContext, verifyIdToken } from './_auth.ts';
+
+describe('ordinary token revocation boundary', () => {
+  it('uses revocation-aware verification for direct and context callers', async () => {
+    mocks.verify.mockResolvedValue({ uid: 'user', email_verified: true });
+    await verifyIdToken('direct');
+    const set = vi.fn();
+    expect(await getUidFromContext({ req: { header: () => 'Bearer context' }, set })).toBe('user');
+    expect(mocks.verify).toHaveBeenCalledWith('direct', true);
+    expect(mocks.verify).toHaveBeenCalledWith('context', true);
+    expect(set).toHaveBeenCalledWith('emailVerified', true);
+  });
+  it.each(['auth/id-token-revoked', 'auth/user-disabled', 'auth/user-not-found', 'auth/id-token-expired'])('rejects %s', async code => {
+    mocks.verify.mockRejectedValueOnce(Object.assign(new Error('denied'), { code }));
+    await expect(verifyIdToken('invalid')).rejects.toMatchObject({ code });
+  });
+});
 
 /**
  * Regression tests for email-verification enforcement (the deferral fix).

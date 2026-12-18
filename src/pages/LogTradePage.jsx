@@ -11,6 +11,7 @@ import { DirectionCell } from '../components/app/DirectionCell';
 import { useChartTheme } from '../hooks/useChartTheme';
 import { LiveMarketWidget } from '../components/LiveMarketWidget';
 import { StatCard } from '../components/app/StatCard';
+import { AnalyticsBento } from '../components/ui/analytics-bento';
 import { SectionCard } from '../components/app/SectionCard';
 import { EmptyState } from '../components/app/EmptyState';
 import { DataTable } from '../components/app/DataTable';
@@ -414,7 +415,7 @@ export function LogTradePage() {
       {/* HEADER */}
       <div className="dashboard-page-heading flex shrink-0 items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-primary">Gold trading command center</p>
+          <p className="mb-2 text-xs font-medium text-muted-foreground">Gold trading command center</p>
           <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground sm:text-3xl">Performance, at a glance.</h1>
           <p className="mt-1 text-sm text-muted-foreground">Your edge, risk and execution in one live view.</p>
         </div>
@@ -482,13 +483,8 @@ export function LogTradePage() {
         )}
       </div>
 
-      {/* MIDDLE TIER: LIVE MARKET WIDGET */}
-      <div className="dashboard-market-strip relative z-10 w-full shrink-0">
-        <LiveMarketWidget onTickersUpdate={setLiveTickers} onIntervalChange={setMarketInterval} />
-      </div>
-
-      {/* BOTTOM TIER: BIAS GAUGE & PERFORMANCE GRID */}
-      <div className="dashboard-analysis-grid grid shrink-0 grid-cols-1 gap-4 lg:grid-cols-3">
+      {/* PERFORMANCE BENTO: BIAS GAUGE & EQUITY CURVE */}
+      <AnalyticsBento className="dashboard-analysis-grid">
 
         {/* GOLD BIAS GAUGE */}
         <SectionCard surface title="Gold bias" meta={marketInterval} divided={false} contentClassName="flex flex-col">
@@ -563,7 +559,7 @@ export function LogTradePage() {
           surface
           title="Equity curve"
           description="Historical performance"
-          className="lg:col-span-2"
+          className="dashboard-equity-panel"
           actions={
             <ToggleGroup
               spacing={0}
@@ -588,6 +584,11 @@ export function LogTradePage() {
           </div>
         </SectionCard>
 
+      </AnalyticsBento>
+
+      {/* LIVE MARKET WIDGET */}
+      <div className="dashboard-market-strip relative z-10 w-full shrink-0">
+        <LiveMarketWidget onTickersUpdate={setLiveTickers} onIntervalChange={setMarketInterval} />
       </div>
 
       {/* RECENT ACTIVITY */}
